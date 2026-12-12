@@ -213,6 +213,22 @@
         margin: 4px auto 18px;
       }
       .pix-qr img { width: 100%; height: auto; }
+      .copiar-pagamento {
+        display: inline-block;
+        margin: -8px auto 8px;
+        padding: 4px 8px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.35;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .copiar-pagamento:hover, .copiar-pagamento:focus-visible { color: #ffffff; }
       footer {
         width: 100%;
         padding: 26px 20px 34px;
@@ -262,7 +278,8 @@
           <div class="pix-qr">
             <img src="data:image/png;base64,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" alt="QR Code Pix de R$ 6,00 para pagamento do acesso à plataforma" width="600" height="600" />
           </div>
-          <p class="muted" style="margin-top:14px;">Escaneie o QR Code para pagar. Assim que o pagamento for aprovado, você será encaminhado automaticamente para a plataforma do curso.</p>
+          <button type="button" class="copiar-pagamento" id="copiar-pagamento" aria-live="polite">Copiar link de pagamento</button>
+          <p class="muted" style="margin-top:6px;">Escaneie o QR Code para pagar. Assim que o pagamento for aprovado, você será encaminhado automaticamente para a plataforma do curso.</p>
         </div>
 
         <a class="ja-cadastrado" href="https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/" aria-label="Já me cadastrei — ir para a plataforma para fazer login">Já me cadastrei</a>
@@ -305,9 +322,43 @@
         // Ponte pagamento -> plataforma: chamada quando a aprovação
         // automática do Pix é confirmada.
         function pagamentoAprovado() {
-          window.location.href = URL_PLATAFORMA;
+          window.location.assign(URL_PLATAFORMA);
         }
         window.pagamentoAprovado = pagamentoAprovado;
+
+        // "Copiar link de pagamento": copia o código Pix copia e cola
+        // (o mesmo conteúdo do QR Code acima, R$ 6,00).
+        var CODIGO_PIX = '00020126360014br.gov.bcb.pix0114+554799784304152040000530398654046.005802BR5905JESSE6015SAO BENTO DO SU62070503***6304D559';
+        var btnCopiar = document.getElementById('copiar-pagamento');
+        var textoOriginal = btnCopiar.textContent;
+        var timerCopiar = null;
+        function feedbackCopiar(texto) {
+          btnCopiar.textContent = texto;
+          clearTimeout(timerCopiar);
+          timerCopiar = setTimeout(function () { btnCopiar.textContent = textoOriginal; }, 2500);
+        }
+        btnCopiar.addEventListener('click', function () {
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = CODIGO_PIX;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            feedbackCopiar(ok ? 'Copiado!' : 'Não foi possível copiar');
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CODIGO_PIX).then(function () {
+              feedbackCopiar('Copiado!');
+            }, fallback);
+          } else {
+            fallback();
+          }
+        });
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
