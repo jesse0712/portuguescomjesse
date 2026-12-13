@@ -198,49 +198,12 @@
       }
       .ja-cadastrado:hover, .ja-cadastrado:focus-visible { color: #ffffff; }
 
-      /* ---------- Pagamento ---------- */
+      /* ---------- Pós-cadastro ---------- */
       .pagamento { display: none; width: 100%; max-width: 440px; margin: 0 auto; }
       .pagamento h2 { font-size: 1.7rem; margin: 0 auto 10px; font-weight: 600; }
-      .pagamento p { margin: 0 auto 14px; color: var(--ink); }
-      .pagamento p.muted { color: var(--muted); font-size: 0.95rem; }
+      .pagamento p { margin: 0 auto 18px; color: var(--ink); }
       .pagamento strong { color: #c4b5fd; }
-      .pix-qr {
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 14px;
-        width: 220px;
-        max-width: 100%;
-        margin: 4px auto 18px;
-      }
-      .pix-qr img { width: 100%; height: auto; }
-      .copiar-pagamento,
-      .paguei-nao-entrou {
-        display: block;
-        width: fit-content;
-        max-width: 100%;
-        margin: -8px auto 2px;
-        padding: 4px 8px;
-        background: none;
-        border: none;
-        color: var(--muted);
-        font-family: inherit;
-        font-size: 0.82rem;
-        font-weight: 700;
-        line-height: 1.35;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-      }
-      .paguei-nao-entrou { margin-top: 0; margin-bottom: 8px; }
-      .copiar-pagamento:hover, .copiar-pagamento:focus-visible,
-      .paguei-nao-entrou:hover, .paguei-nao-entrou:focus-visible { color: #ffffff; }
-      .pagamento p.aviso-pagamento {
-        max-width: 390px;
-        margin: 2px auto 14px;
-        color: var(--ink);
-        font-size: 0.92rem;
-        line-height: 1.5;
-      }
+      .btn-ir-plataforma { width: 100%; min-height: 60px; font-size: 1.15rem; }
       footer {
         width: 100%;
         padding: 26px 20px 34px;
@@ -286,14 +249,8 @@
 
         <div class="pagamento" id="pagamento" tabindex="-1">
           <h2 id="pag-titulo">Falta só o pagamento!</h2>
-          <p id="pag-texto">Cadastro feito! Agora é só pagar <strong>R$ 6,00 via Pix</strong> para liberar seu acesso à plataforma do curso.</p>
-          <div class="pix-qr">
-            <img src="data:image/png;base64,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" alt="QR Code Pix de R$ 6,00 para pagamento do acesso à plataforma" width="600" height="600" />
-          </div>
-          <button type="button" class="copiar-pagamento" id="copiar-pagamento" aria-live="polite">Copiar link de pagamento</button>
-          <button type="button" class="paguei-nao-entrou" id="paguei-nao-entrou" aria-controls="aviso-pagamento" aria-expanded="false">Paguei e não entrou? Toque aqui</button>
-          <p class="aviso-pagamento" id="aviso-pagamento" aria-live="polite" hidden><strong>Recebido!</strong> Aguarde a confirmação do pagamento. Para avisar o professor, toque em “Já me cadastrei” abaixo, entre na plataforma e, na tela de pagamento, toque no mesmo linkzinho.</p>
-          <p class="muted" style="margin-top:6px;">Escaneie o QR Code para pagar. Assim que o pagamento for aprovado, você será encaminhado automaticamente para a plataforma do curso.</p>
+          <p id="pag-texto">Cadastro feito! Agora entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.</p>
+          <a class="btn btn-ir-plataforma" href="https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/">Ir para a plataforma do curso</a>
         </div>
 
         <a class="ja-cadastrado" href="https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/" aria-label="Já me cadastrei — ir para a plataforma para fazer login">Já me cadastrei</a>
@@ -307,12 +264,9 @@
     <script>
       (function () {
         // Cadastro guardado só nesta visita (memória da página).
-        // Ao concluir o cadastro, o aluno vê um único QR Code Pix de R$ 6,00.
-        // O link temporário "Paguei e não entrou?" só orienta o aluno a
-        // avisar o professor pela plataforma; ele não libera o acesso.
-        // O encaminhamento automático acontece quando a aprovação do
-        // pagamento for confirmada pelo serviço de pagamento.
-        var URL_PLATAFORMA = 'https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/';
+        // O pagamento não acontece nesta página: após o cadastro, o aluno
+        // vai à plataforma do curso, faz login e paga pelo QR Code Pix
+        // individual de lá, que é o que libera o acesso automaticamente.
         var usuarios = {};
 
         var form = document.getElementById('cadastro-form');
@@ -324,6 +278,9 @@
         function chave(email) { return (email || '').trim().toLowerCase(); }
         function emailValido(email) { return email && email.indexOf('@') >= 1 && email.indexOf('.') > email.indexOf('@'); }
         function primeiroNome(nome) { return (nome || '').trim().split(' ')[0] || ''; }
+        function escapar(texto) {
+          return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
 
         function mostrarPagamento(titulo, texto) {
           form.style.display = 'none';
@@ -333,57 +290,6 @@
           pagamento.focus();
           pagamento.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-
-        // Ponte pagamento -> plataforma: chamada quando a aprovação
-        // automática do Pix é confirmada.
-        function pagamentoAprovado() {
-          window.location.assign(URL_PLATAFORMA);
-        }
-        window.pagamentoAprovado = pagamentoAprovado;
-
-        // "Copiar link de pagamento": copia o código Pix copia e cola
-        // (o mesmo conteúdo do QR Code acima, R$ 6,00).
-        var CODIGO_PIX = '00020126360014br.gov.bcb.pix0114+554799784304152040000530398654046.005802BR5905JESSE6015SAO BENTO DO SU62070503***6304D559';
-        var btnCopiar = document.getElementById('copiar-pagamento');
-        var textoOriginal = btnCopiar.textContent;
-        var timerCopiar = null;
-        function feedbackCopiar(texto) {
-          btnCopiar.textContent = texto;
-          clearTimeout(timerCopiar);
-          timerCopiar = setTimeout(function () { btnCopiar.textContent = textoOriginal; }, 2500);
-        }
-        btnCopiar.addEventListener('click', function () {
-          function fallback() {
-            var ta = document.createElement('textarea');
-            ta.value = CODIGO_PIX;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            var ok = false;
-            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-            document.body.removeChild(ta);
-            feedbackCopiar(ok ? 'Copiado!' : 'Não foi possível copiar');
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(CODIGO_PIX).then(function () {
-              feedbackCopiar('Copiado!');
-            }, fallback);
-          } else {
-            fallback();
-          }
-        });
-
-        // Link temporário para quem pagou e ainda não entrou: nesta página
-        // estática ele apenas mostra a orientação; o aviso ao professor é
-        // feito pelo mesmo linkzinho na tela de pagamento da plataforma.
-        var btnPaguei = document.getElementById('paguei-nao-entrou');
-        var avisoPagamento = document.getElementById('aviso-pagamento');
-        btnPaguei.addEventListener('click', function () {
-          avisoPagamento.hidden = false;
-          btnPaguei.setAttribute('aria-expanded', 'true');
-        });
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -399,7 +305,7 @@
             erro.textContent = '';
             mostrarPagamento(
               'Você já tem cadastro!',
-              'Este e-mail já foi cadastrado. Faça o <strong>pagamento de R$ 6,00 via Pix</strong> abaixo para liberar seu acesso à plataforma do curso.'
+              'Este e-mail já foi cadastrado. Entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.'
             );
             return;
           }
@@ -408,7 +314,7 @@
           usuarios[k] = { nome: nome, email: email, senha: senha };
           mostrarPagamento(
             'Cadastro realizado, ' + primeiroNome(nome) + '!',
-            'Pronto, <strong>' + primeiroNome(nome) + '</strong>! Agora é só pagar <strong>R$ 6,00 via Pix</strong> abaixo para liberar seu acesso à plataforma do curso.'
+            'Pronto, <strong>' + escapar(primeiroNome(nome)) + '</strong>! Falta só o pagamento: entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.'
           );
         });
       })();
