@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Plataforma de Ensino de Língua Portuguesa do professor Jessé Rodrigues de Almeida. Acesso completo por R$ 6,00 via Pix: chama no direct do Instagram @portugues_com_jesse." />
+    <meta name="description" content="Plataforma de Ensino de Língua Portuguesa do professor Jessé Rodrigues de Almeida. Acesso completo por R$ 6,00 via Pix: cadastre-se e pague para liberar seu acesso." />
     <link rel="icon" href="data:," />
     <title>Acesso — Plataforma de Ensino de Língua Portuguesa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -251,31 +251,11 @@
         <p class="byline">Com o professor <strong>Jessé Rodrigues de Almeida</strong></p>
         <span class="price">R$ 6,00<small>pagamento único via Pix — e pronto!</small></span>
 
-        <p class="aviso">E aí, bora estudar? Para entrar, chama o professor no <strong>direct do Instagram (@portugues_com_jesse)</strong> com seu nome e e-mail: ele te passa o pagamento de <strong>R$ 6,00 via Pix</strong> e libera seu acesso. Preenche aqui que a mensagem fica prontinha para copiar:</p>
+        <p class="aviso">E aí, bora estudar? É só chegar! Cria sua conta, paga <strong>R$ 6,00 via Pix</strong> e seu acesso é liberado automaticamente.</p>
 
-        <form class="cadastro-form" id="cadastro-form" novalidate>
-          <div>
-            <label for="campo-nome">Nome completo</label>
-            <input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required />
-          </div>
-          <div>
-            <label for="campo-email">E-mail</label>
-            <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
-          </div>
-          <button type="submit" class="btn" style="width:100%;min-height:60px;font-size:1.15rem;">Preparar minha mensagem</button>
-          <p class="form-erro" id="form-erro" aria-live="polite"></p>
-        </form>
+        <a class="btn" href="https://plataforma.xn--jessportugus-eebv.com.br/" style="width:100%;max-width:440px;min-height:60px;font-size:1.15rem;">Quero me cadastrar!</a>
 
-        <div class="mensagem-pronta" id="mensagem-pronta" tabindex="-1">
-          <h2 id="mensagem-titulo">Mensagem prontinha!</h2>
-          <p>Copia a mensagem abaixo e envia no <strong>direct do @portugues_com_jesse</strong>. O professor responde com o pagamento de <strong>R$ 6,00 via Pix</strong> e libera seu acesso.</p>
-          <label for="mensagem-texto" style="display:block;font-weight:700;margin-bottom:6px;">Sua mensagem</label>
-          <textarea class="mensagem-texto" id="mensagem-texto" readonly></textarea>
-          <button type="button" class="btn btn-copiar" id="btn-copiar">Copiar mensagem</button>
-          <p class="form-erro" id="copia-status" aria-live="polite" style="margin-top:10px;"></p>
-        </div>
-
-        <p class="ja-cadastrado">Já se cadastrou ou já pagou? Chama no direct do <strong>@portugues_com_jesse</strong> com o e-mail do cadastro que o professor confere e libera seu acesso.</p>
+        <p class="ja-cadastrado">Já se cadastrou? <a href="https://plataforma.xn--jessportugus-eebv.com.br/?modo=entrar" style="color:#ffffff;font-weight:800;">Entra aqui</a> com seu e-mail e senha. Pagou e não entrou? Chama no direct do <strong>@portugues_com_jesse</strong>.</p>
       </div>
     </main>
 
@@ -283,59 +263,6 @@
       © Todos os direitos reservados para Jessé Rodrigues de Almeida
     </footer>
 
-    <script>
-      (function () {
-        // Esta página pública não cria conta nem recebe pagamento: ela só
-        // monta a mensagem com nome e e-mail para o aluno copiar e enviar
-        // no direct do Instagram. Nenhum dado sai da página e nenhuma
-        // senha é pedida aqui.
-        var form = document.getElementById('cadastro-form');
-        var erro = document.getElementById('form-erro');
-        var pronta = document.getElementById('mensagem-pronta');
-        var titulo = document.getElementById('mensagem-titulo');
-        var texto = document.getElementById('mensagem-texto');
-        var status = document.getElementById('copia-status');
-
-        function emailValido(email) { return email && email.indexOf('@') >= 1 && email.indexOf('.') > email.indexOf('@'); }
-        function primeiroNome(nome) { return (nome || '').trim().split(' ')[0] || ''; }
-
-        function copiar() {
-          function manual() {
-            texto.focus();
-            texto.select();
-            status.textContent = 'Mensagem selecionada: copia e cola no direct do @portugues_com_jesse.';
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(texto.value).then(function () {
-              status.textContent = 'Copiado! Agora cola no direct do @portugues_com_jesse.';
-            }, manual);
-          } else {
-            manual();
-          }
-        }
-
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var nome = document.getElementById('campo-nome').value.trim();
-          var email = document.getElementById('campo-email').value.trim();
-          if (!nome) { erro.textContent = 'Informe seu nome completo.'; return; }
-          if (!emailValido(email)) { erro.textContent = 'Informe um e-mail válido.'; return; }
-          erro.textContent = '';
-          texto.value =
-            'Olá, professor Jessé! Quero entrar na Plataforma de Ensino de Língua Portuguesa.\n' +
-            'Nome: ' + nome + '\n' +
-            'E-mail: ' + email + '\n' +
-            'Pode me passar o pagamento de R$ 6,00 via Pix para liberar meu acesso?';
-          titulo.textContent = 'Mensagem prontinha, ' + primeiroNome(nome) + '!';
-          form.style.display = 'none';
-          pronta.style.display = 'block';
-          pronta.focus();
-          pronta.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          copiar();
-        });
-
-        document.getElementById('btn-copiar').addEventListener('click', copiar);
-      })();
-    </script>
+    
   </body>
 </html>
