@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Cadastro na Plataforma de Ensino de Língua Portuguesa do professor Jessé Rodrigues de Almeida. Acesso completo por R$ 6,00 via Pix." />
+    <meta name="description" content="Plataforma de Ensino de Língua Portuguesa do professor Jessé Rodrigues de Almeida. Acesso completo por R$ 6,00 via Pix: chama no direct do Instagram @portugues_com_jesse." />
     <link rel="icon" href="data:," />
-    <title>Cadastro — Plataforma de Ensino de Língua Portuguesa</title>
+    <title>Acesso — Plataforma de Ensino de Língua Portuguesa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
@@ -185,25 +185,46 @@
         width: 100%;
       }
       .form-erro a { color: #ffffff; font-weight: 800; }
-      .ja-cadastrado {
-        display: inline-block;
-        margin-top: 18px;
-        padding: 4px 8px;
-        color: var(--muted);
-        font-size: 0.82rem;
-        font-weight: 700;
-        line-height: 1.35;
-        text-decoration: underline;
-        text-underline-offset: 3px;
+      .aviso {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto 22px;
+        color: var(--ink);
+        font-size: 1.02rem;
       }
-      .ja-cadastrado:hover, .ja-cadastrado:focus-visible { color: #ffffff; }
+      .aviso strong { color: #c4b5fd; }
+      .ja-cadastrado {
+        margin: 18px auto 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.45;
+        max-width: 440px;
+      }
+      .ja-cadastrado strong { color: #ffffff; }
 
-      /* ---------- Pós-cadastro ---------- */
-      .pagamento { display: none; width: 100%; max-width: 440px; margin: 0 auto; }
-      .pagamento h2 { font-size: 1.7rem; margin: 0 auto 10px; font-weight: 600; }
-      .pagamento p { margin: 0 auto 18px; color: var(--ink); }
-      .pagamento strong { color: #c4b5fd; }
-      .btn-ir-plataforma { width: 100%; min-height: 60px; font-size: 1.15rem; }
+      /* ---------- Mensagem pronta ---------- */
+      .mensagem-pronta { display: none; width: 100%; max-width: 440px; margin: 0 auto; }
+      .mensagem-pronta h2 { font-size: 1.7rem; margin: 0 auto 10px; font-weight: 600; }
+      .mensagem-pronta p { margin: 0 auto 18px; color: var(--ink); }
+      .mensagem-pronta strong { color: #c4b5fd; }
+      .mensagem-texto {
+        width: 100%;
+        min-height: 168px;
+        padding: 14px 16px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.98rem;
+        line-height: 1.5;
+        text-align: left;
+        resize: vertical;
+        margin-bottom: 14px;
+      }
+      .mensagem-texto:focus { outline: 2px solid var(--purple-light); outline-offset: 1px; }
+      .btn-copiar { width: 100%; min-height: 60px; font-size: 1.15rem; }
       footer {
         width: 100%;
         padding: 26px 20px 34px;
@@ -230,6 +251,8 @@
         <p class="byline">Com o professor <strong>Jessé Rodrigues de Almeida</strong></p>
         <span class="price">R$ 6,00<small>pagamento único via Pix — e pronto!</small></span>
 
+        <p class="aviso">E aí, bora estudar? Para entrar, chama o professor no <strong>direct do Instagram (@portugues_com_jesse)</strong> com seu nome e e-mail: ele te passa o pagamento de <strong>R$ 6,00 via Pix</strong> e libera seu acesso. Preenche aqui que a mensagem fica prontinha para copiar:</p>
+
         <form class="cadastro-form" id="cadastro-form" novalidate>
           <div>
             <label for="campo-nome">Nome completo</label>
@@ -239,21 +262,20 @@
             <label for="campo-email">E-mail</label>
             <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
           </div>
-          <div>
-            <label for="campo-senha">Senha</label>
-            <input id="campo-senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha" required />
-          </div>
-          <button type="submit" class="btn" style="width:100%;min-height:60px;font-size:1.15rem;">Quero me cadastrar!</button>
+          <button type="submit" class="btn" style="width:100%;min-height:60px;font-size:1.15rem;">Preparar minha mensagem</button>
           <p class="form-erro" id="form-erro" aria-live="polite"></p>
         </form>
 
-        <div class="pagamento" id="pagamento" tabindex="-1">
-          <h2 id="pag-titulo">Falta só o pagamento!</h2>
-          <p id="pag-texto">Cadastro feito! Agora entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.</p>
-          <a class="btn btn-ir-plataforma" href="https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/">Ir para a plataforma do curso</a>
+        <div class="mensagem-pronta" id="mensagem-pronta" tabindex="-1">
+          <h2 id="mensagem-titulo">Mensagem prontinha!</h2>
+          <p>Copia a mensagem abaixo e envia no <strong>direct do @portugues_com_jesse</strong>. O professor responde com o pagamento de <strong>R$ 6,00 via Pix</strong> e libera seu acesso.</p>
+          <label for="mensagem-texto" style="display:block;font-weight:700;margin-bottom:6px;">Sua mensagem</label>
+          <textarea class="mensagem-texto" id="mensagem-texto" readonly></textarea>
+          <button type="button" class="btn btn-copiar" id="btn-copiar">Copiar mensagem</button>
+          <p class="form-erro" id="copia-status" aria-live="polite" style="margin-top:10px;"></p>
         </div>
 
-        <a class="ja-cadastrado" href="https://muse.ai/spaces/v2/plataforma-de-ensino-de-lingua-portuguesa/" aria-label="Já me cadastrei — ir para a plataforma para fazer login">Já me cadastrei</a>
+        <p class="ja-cadastrado">Já se cadastrou ou já pagou? Chama no direct do <strong>@portugues_com_jesse</strong> com o e-mail do cadastro que o professor confere e libera seu acesso.</p>
       </div>
     </main>
 
@@ -263,60 +285,56 @@
 
     <script>
       (function () {
-        // Cadastro guardado só nesta visita (memória da página).
-        // O pagamento não acontece nesta página: após o cadastro, o aluno
-        // vai à plataforma do curso, faz login e paga pelo QR Code Pix
-        // individual de lá, que é o que libera o acesso automaticamente.
-        var usuarios = {};
-
+        // Esta página pública não cria conta nem recebe pagamento: ela só
+        // monta a mensagem com nome e e-mail para o aluno copiar e enviar
+        // no direct do Instagram. Nenhum dado sai da página e nenhuma
+        // senha é pedida aqui.
         var form = document.getElementById('cadastro-form');
         var erro = document.getElementById('form-erro');
-        var pagamento = document.getElementById('pagamento');
-        var pagTitulo = document.getElementById('pag-titulo');
-        var pagTexto = document.getElementById('pag-texto');
+        var pronta = document.getElementById('mensagem-pronta');
+        var titulo = document.getElementById('mensagem-titulo');
+        var texto = document.getElementById('mensagem-texto');
+        var status = document.getElementById('copia-status');
 
-        function chave(email) { return (email || '').trim().toLowerCase(); }
         function emailValido(email) { return email && email.indexOf('@') >= 1 && email.indexOf('.') > email.indexOf('@'); }
         function primeiroNome(nome) { return (nome || '').trim().split(' ')[0] || ''; }
-        function escapar(texto) {
-          return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
 
-        function mostrarPagamento(titulo, texto) {
-          form.style.display = 'none';
-          pagamento.style.display = 'block';
-          if (titulo) { pagTitulo.textContent = titulo; }
-          if (texto) { pagTexto.innerHTML = texto; }
-          pagamento.focus();
-          pagamento.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        function copiar() {
+          function manual() {
+            texto.focus();
+            texto.select();
+            status.textContent = 'Mensagem selecionada: copia e cola no direct do @portugues_com_jesse.';
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto.value).then(function () {
+              status.textContent = 'Copiado! Agora cola no direct do @portugues_com_jesse.';
+            }, manual);
+          } else {
+            manual();
+          }
         }
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
           var nome = document.getElementById('campo-nome').value.trim();
           var email = document.getElementById('campo-email').value.trim();
-          var senha = document.getElementById('campo-senha').value;
           if (!nome) { erro.textContent = 'Informe seu nome completo.'; return; }
           if (!emailValido(email)) { erro.textContent = 'Informe um e-mail válido.'; return; }
-          if (!senha || senha.length < 6) { erro.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
-
-          var k = chave(email);
-          if (usuarios[k]) {
-            erro.textContent = '';
-            mostrarPagamento(
-              'Você já tem cadastro!',
-              'Este e-mail já foi cadastrado. Entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.'
-            );
-            return;
-          }
-
           erro.textContent = '';
-          usuarios[k] = { nome: nome, email: email, senha: senha };
-          mostrarPagamento(
-            'Cadastro realizado, ' + primeiroNome(nome) + '!',
-            'Pronto, <strong>' + escapar(primeiroNome(nome)) + '</strong>! Falta só o pagamento: entre na plataforma do curso com seu e-mail e senha e pague <strong>R$ 6,00 via Pix</strong> pelo QR Code de lá.'
-          );
+          texto.value =
+            'Olá, professor Jessé! Quero entrar na Plataforma de Ensino de Língua Portuguesa.\n' +
+            'Nome: ' + nome + '\n' +
+            'E-mail: ' + email + '\n' +
+            'Pode me passar o pagamento de R$ 6,00 via Pix para liberar meu acesso?';
+          titulo.textContent = 'Mensagem prontinha, ' + primeiroNome(nome) + '!';
+          form.style.display = 'none';
+          pronta.style.display = 'block';
+          pronta.focus();
+          pronta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          copiar();
         });
+
+        document.getElementById('btn-copiar').addEventListener('click', copiar);
       })();
     </script>
   </body>
