@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--jessportugus-eebv.com.br/sitemap.xml
